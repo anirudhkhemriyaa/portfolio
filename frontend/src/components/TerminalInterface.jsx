@@ -146,8 +146,8 @@ const TerminalInterface = () => {
         window.open('https://www.linkedin.com/in/anirudha-khemriya/', '_blank', 'noopener,noreferrer');
         break;
       case 'leetcode':
-        next.push({ type: 'ok', content: '[OK] opening leetcode.com/u/Anirudha__khemriya' });
-        window.open('https://leetcode.com/u/Anirudha__khemriya/', '_blank', 'noopener,noreferrer');
+        next.push({ type: 'ok', content: '[OK] opening leetcode.com/u/Anirudha-khemriya' });
+        window.open('https://leetcode.com/u/Anirudha-khemriya/', '_blank', 'noopener,noreferrer');
         break;
       case 'email':
         next.push({ type: 'ok', content: 'MAIL: anirudhakhemriya06@gmail.com' });

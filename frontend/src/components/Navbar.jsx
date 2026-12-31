@@ -14,7 +14,7 @@ const navItems = [
 const socialItems = [
   { icon: <TerminalIcon size={15} />, href: 'https://github.com/anirudhkhemriyaa', label: 'GitHub' },
   { icon: <Briefcase size={15} />, href: 'https://www.linkedin.com/in/anirudha-khemriya/', label: 'LinkedIn' },
-  { icon: <Code2 size={15} />, href: 'https://leetcode.com/u/Anirudha__khemriya/', label: 'LeetCode' },
+  { icon: <Code2 size={15} />, href: 'https://leetcode.com/u/Anirudha-khemriya/', label: 'LeetCode' },
   { icon: <Mail size={15} />, href: 'mailto:anirudhakhemriya06@gmail.com', label: 'Email' },
 ];
 

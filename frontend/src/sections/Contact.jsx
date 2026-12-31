@@ -30,8 +30,8 @@ const channels = [
   },
   {
     label: 'LEETCODE',
-    value: 'leetcode.com/u/Anirudha__khemriya',
-    href: 'https://leetcode.com/u/Anirudha__khemriya/',
+    value: 'leetcode.com/u/Anirudha-khemriya',
+    href: 'https://leetcode.com/u/Anirudha-khemriya/',
     icon: <Code2 size={16} />,
     external: true,
   },
