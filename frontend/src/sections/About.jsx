@@ -39,14 +39,14 @@ const About = () => {
           <TerminalWindow
             title="about.md -- read-only"
             meta="MARKDOWN"
-            footerLeft="LINES: 18  |  WORDS: 138"
+            footerLeft="LINES: 18  |  WORDS: 136"
             footerRight="FORMAT: UTF-8"
           >
             <div className="p-6 space-y-5 text-xs md:text-sm leading-relaxed text-brand-muted">
               <div className="flex gap-3">
                 <span className="text-brand-dim select-none">01</span>
                 <p>
-                  Computer Science Engineering undergraduate at <span className="text-white font-semibold">ITM Gwalior</span> (CGPA <span className="text-brand-accent font-semibold">7.58/10</span>) focused on{' '}
+                  Computer Science Engineering undergraduate at <span className="text-white font-semibold">ITM Gwalior</span> focused on{' '}
                   <span className="text-brand-accent">backend systems</span> and{' '}
                   <span className="text-brand-accent">AI integration</span>. I build tools that eliminate real operational friction — especially repetitive workflows that quietly drain hours.
                 </p>

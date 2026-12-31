@@ -98,7 +98,7 @@ const TerminalInterface = ({ onOpenResume }) => {
             'Wins:     1st Place AI Hackathon 2026 | Top 10 TechRythm 2025',
             'Stack:    FastAPI / Django / Celery / Redis / Neo4j / Docker / AWS',
             'DSA:      400+ LeetCode solved',
-            'Edu:      ITM Gwalior (CSE \'28, CGPA 7.58/10)',
+            'Edu:      ITM Gwalior (CSE \'28)',
             'Status:   OPEN TO WORK',
           ].join('\n'),
         });
