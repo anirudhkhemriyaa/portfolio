@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './sections/Hero';
 import Projects from './sections/Projects';
@@ -6,16 +7,18 @@ import Experience from './sections/Experience';
 import About from './sections/About';
 import Contact from './sections/Contact';
 import TerminalInterface from './components/TerminalInterface';
-import { Atmosphere } from './components/shared';
+import { Atmosphere, ResumeModal } from './components/shared';
 
 function App() {
+  const [resumeOpen, setResumeOpen] = useState(false);
+
   return (
     <div className="relative min-h-screen bg-brand-bg text-brand-text">
       <Atmosphere className="fixed" />
       <div className="relative z-10">
         <Navbar />
         <main>
-          <Hero />
+          <Hero onOpenResume={() => setResumeOpen(true)} />
           <About />
           <Projects />
           <Skills />
@@ -23,7 +26,8 @@ function App() {
           <Contact />
         </main>
 
-        <TerminalInterface />
+        <TerminalInterface onOpenResume={() => setResumeOpen(true)} />
+        <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
 
         <footer className="border-t border-brand-border-strong bg-brand-secondary/80 px-4 py-8 font-mono text-xs">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">

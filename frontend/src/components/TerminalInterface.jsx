@@ -22,7 +22,7 @@ const AVAILABLE_COMMANDS = [
   'exit',
 ];
 
-const TerminalInterface = () => {
+const TerminalInterface = ({ onOpenResume }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [cmdHistory, setCmdHistory] = useState([]);
@@ -69,7 +69,7 @@ const TerminalInterface = () => {
             '  skills       jump to #skills',
             '  experience   jump to #experience',
             '  contact      jump to #contact',
-            '  resume       download Anirudha-Khemriya-Resume.pdf',
+            '  resume       preview Anirudha-Khemriya-Resume.pdf',
             '  github       open GitHub profile',
             '  linkedin     open LinkedIn profile',
             '  leetcode     open LeetCode profile',
@@ -130,11 +130,12 @@ const TerminalInterface = () => {
         window.location.hash = '#contact';
         break;
       case 'resume': {
-        next.push({ type: 'ok', content: '[OK] downloading Anirudha-Khemriya-Resume.pdf' });
-        const link = document.createElement('a');
-        link.href = '/Anirudha-Khemriya-Resume.pdf';
-        link.download = 'Anirudha-Khemriya-Resume.pdf';
-        link.click();
+        next.push({ type: 'ok', content: '[OK] opening preview: Anirudha-Khemriya-Resume.pdf' });
+        if (onOpenResume) {
+          onOpenResume();
+        } else {
+          window.open('/Anirudha-Khemriya-Resume.pdf', '_blank', 'noopener,noreferrer');
+        }
         break;
       }
       case 'github':

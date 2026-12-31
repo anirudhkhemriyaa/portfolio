@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, Terminal as TerminalIcon, Activity, Cpu, ShieldCheck } from 'lucide-react';
+import { ArrowRight, FileText, Terminal as TerminalIcon, Activity, Cpu, ShieldCheck } from 'lucide-react';
 import TypingEffect from '../components/TypingEffect';
 import { BlinkingCursor, TerminalButton, TerminalWindow } from '../components/shared';
 
@@ -16,7 +16,7 @@ const telemetry = [
   { label: 'DSA', value: '400+ LeetCode Solved' },
 ];
 
-const Hero = () => {
+const Hero = ({ onOpenResume }) => {
   return (
     <section id="home" className="pt-28 pb-20 px-4 min-h-screen flex flex-col justify-center max-w-7xl mx-auto">
       <motion.div
@@ -120,8 +120,8 @@ const Hero = () => {
                   <TerminalButton href="#projects" variant="primary">
                     View Projects <ArrowRight size={14} />
                   </TerminalButton>
-                  <TerminalButton href="/Anirudha-Khemriya-Resume.pdf" download="Anirudha-Khemriya-Resume.pdf">
-                    Resume.pdf <Download size={14} />
+                  <TerminalButton type="button" onClick={onOpenResume}>
+                    Resume.pdf <FileText size={14} />
                   </TerminalButton>
                   <TerminalButton href="#contact">
                     Transmit Mail
