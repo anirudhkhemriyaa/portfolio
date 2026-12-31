@@ -4,28 +4,28 @@ import { SectionHeading, TerminalWindow } from '../components/shared';
 
 const skillGroups = [
   {
-    dir: 'backend/',
-    title: 'Backend & Systems',
-    icon: <Server size={15} />,
-    skills: ['FastAPI', 'Django / DRF', 'Python', 'C++', 'Celery', 'Redis', 'PostgreSQL', 'REST APIs'],
+    dir: 'languages/',
+    title: 'Languages & Core',
+    icon: <Cpu size={15} />,
+    skills: ['Python', 'C', 'C++', 'JavaScript', 'SQL', 'DSA / OOP', 'DBMS / OS / CN'],
   },
   {
-    dir: 'ai-ml/',
-    title: 'AI & ML Pipelines',
-    icon: <Cpu size={15} />,
-    skills: ['NLP', 'LangChain', 'LLMs', 'YOLOv8', 'Computer Vision'],
+    dir: 'backend/',
+    title: 'Backend & Databases',
+    icon: <Server size={15} />,
+    skills: ['FastAPI', 'Django', 'Node.js', 'REST APIs', 'Auth & AuthZ', 'Celery', 'PostgreSQL', 'MongoDB', 'Redis', 'Neo4j'],
   },
   {
     dir: 'frontend/',
     title: 'Frontend & UI',
     icon: <Layout size={15} />,
-    skills: ['React (Vite)', 'JavaScript (ES6+)', 'Tailwind CSS', 'Framer Motion', 'HTML5 / CSS3'],
+    skills: ['React.js', 'Next.js', 'JavaScript', 'Tailwind CSS', 'HTML / CSS'],
   },
   {
-    dir: 'devops/',
-    title: 'Tools & Infra',
+    dir: 'cloud-devops/',
+    title: 'Cloud, DevOps & Tools',
     icon: <Box size={15} />,
-    skills: ['Docker', 'Git / GitHub', 'Linux (Ubuntu)', 'Vercel / Railway', 'System Automation'],
+    skills: ['AWS (EC2, S3)', 'Docker', 'Nginx', 'Git / GitHub', 'Linux', 'Software Eng.'],
   },
 ];
 

@@ -69,7 +69,7 @@ const TerminalInterface = () => {
             '  skills       jump to #skills',
             '  experience   jump to #experience',
             '  contact      jump to #contact',
-            '  resume       download Anirudha_Khemriya_Resume.pdf',
+            '  resume       download Anirudha-Khemriya-Resume.pdf',
             '  github       open GitHub profile',
             '  linkedin     open LinkedIn profile',
             '  leetcode     open LeetCode profile',
@@ -83,7 +83,7 @@ const TerminalInterface = () => {
       case 'whoami':
         next.push({
           type: 'output',
-          content: 'Anirudha Khemriya :: Backend Engineering Intern | Python & AI Systems (RGPV CS \'28)',
+          content: "Anirudha Khemriya :: Backend Intern @ Hummcare | ITM Gwalior CSE '28",
         });
         break;
       case 'neofetch':
@@ -93,11 +93,12 @@ const TerminalInterface = () => {
             'anirudha@sys',
             '------------',
             'OS:       Portfolio-OS v2.2 (Terminal Hardened)',
-            'Role:     Backend-Focused Intern (APIs & Workflows)',
+            'Role:     Backend Intern @ Hummcare',
             'Worked:   Payments System / Notification System / Admin Portal',
-            'Stack:    FastAPI / Django / Celery / Redis / React',
-            'DSA:      200+ LeetCode solved',
-            'Host:     Gwalior, India',
+            'Wins:     1st Place AI Hackathon 2026 | Top 10 TechRythm 2025',
+            'Stack:    FastAPI / Django / Celery / Redis / Neo4j / Docker / AWS',
+            'DSA:      400+ LeetCode solved',
+            'Edu:      ITM Gwalior (CSE \'28, CGPA 7.58/10)',
             'Status:   OPEN TO WORK',
           ].join('\n'),
         });
@@ -105,7 +106,7 @@ const TerminalInterface = () => {
       case 'ls':
         next.push({
           type: 'output',
-          content: 'about.md   projects/   stack/   experience.log   contact.sh   Anirudh_resume.pdf',
+          content: 'about.md   projects/   stack/   experience.log   contact.sh   Anirudha-Khemriya-Resume.pdf',
         });
         break;
       case 'about':
@@ -129,10 +130,10 @@ const TerminalInterface = () => {
         window.location.hash = '#contact';
         break;
       case 'resume': {
-        next.push({ type: 'ok', content: '[OK] downloading Anirudha_Khemriya_Resume.pdf' });
+        next.push({ type: 'ok', content: '[OK] downloading Anirudha-Khemriya-Resume.pdf' });
         const link = document.createElement('a');
-        link.href = '/Anirudh_resume.pdf';
-        link.download = 'Anirudha_Khemriya_Resume.pdf';
+        link.href = '/Anirudha-Khemriya-Resume.pdf';
+        link.download = 'Anirudha-Khemriya-Resume.pdf';
         link.click();
         break;
       }

@@ -10,10 +10,10 @@ const bootLines = [
 ];
 
 const telemetry = [
-  { label: 'ROLE', value: 'Backend & AI Systems Eng.' },
-  { label: 'INTERNSHIP', value: 'Payments · Notify · Admin' },
-  { label: 'STACK', value: 'FastAPI · Redis · React' },
-  { label: 'DSA', value: '200+ LeetCode Solved' },
+  { label: 'ROLE', value: 'Backend Intern @ Hummcare' },
+  { label: 'WORK', value: 'Payments · Notify · Admin' },
+  { label: 'STACK', value: 'FastAPI · Django · Docker' },
+  { label: 'DSA', value: '400+ LeetCode Solved' },
 ];
 
 const Hero = () => {
@@ -98,7 +98,7 @@ const Hero = () => {
                       whoami
                     </span>
                     <span className="status-chip border-brand-border-strong text-brand-muted">
-                      RGPV &apos;28 :: CS
+                      ITM Gwalior &apos;28 :: CSE
                     </span>
                     <span className="status-chip border-brand-ok/40 bg-brand-ok/10 text-brand-ok">
                       <Activity size={10} />
@@ -120,7 +120,7 @@ const Hero = () => {
                   <TerminalButton href="#projects" variant="primary">
                     View Projects <ArrowRight size={14} />
                   </TerminalButton>
-                  <TerminalButton href="/Anirudh_resume.pdf" download>
+                  <TerminalButton href="/Anirudha-Khemriya-Resume.pdf" download="Anirudha-Khemriya-Resume.pdf">
                     Resume.pdf <Download size={14} />
                   </TerminalButton>
                   <TerminalButton href="#contact">

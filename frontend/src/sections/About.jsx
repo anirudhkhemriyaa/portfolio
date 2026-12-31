@@ -46,48 +46,51 @@ const About = () => {
               <div className="flex gap-3">
                 <span className="text-brand-dim select-none">01</span>
                 <p>
-                  Computer Science undergraduate at <span className="text-white font-semibold">RGPV Gwalior</span> focused on{' '}
-                  <span className="text-brand-accent">AI integration</span> and{' '}
-                  <span className="text-brand-accent">system engineering</span>. I build tools that eliminate real operational friction — especially repetitive workflows that quietly drain hours.
+                  Computer Science Engineering undergraduate at <span className="text-white font-semibold">ITM Gwalior</span> (CGPA <span className="text-brand-accent font-semibold">7.58/10</span>) focused on{' '}
+                  <span className="text-brand-accent">backend systems</span> and{' '}
+                  <span className="text-brand-accent">AI integration</span>. I build tools that eliminate real operational friction — especially repetitive workflows that quietly drain hours.
                 </p>
               </div>
               <div className="flex gap-3">
                 <span className="text-brand-dim select-none">02</span>
                 <p>
                   My architecture prioritizes reliability, asynchronous execution, and clean boundaries. I&apos;ve solved{' '}
-                  <span className="text-brand-ok font-semibold">200+ LeetCode problems</span>, sharpening algorithmic rigor, data-structure intuition, and runtime optimization.
+                  <span className="text-brand-ok font-semibold">400+ LeetCode problems</span>, earned{' '}
+                  <span className="text-brand-warn font-semibold">1st Place at AI Innovation Hackathon 2026</span>, and placed{' '}
+                  <span className="text-white font-semibold">Top 10 Nationally</span> at TechRythm Hackathon 2025.
                 </p>
               </div>
               <div className="flex gap-3">
                 <span className="text-brand-dim select-none">03</span>
                 <p>
-                  As a <span className="text-brand-ok font-semibold">backend-focused intern</span>, I&apos;ve worked on the{' '}
+                  As a <span className="text-brand-ok font-semibold">Backend Intern at Hummcare</span>, I&apos;ve worked on the{' '}
                   <span className="text-white font-semibold">payments system</span>,{' '}
                   <span className="text-white font-semibold">notification system</span>, and{' '}
-                  <span className="text-white font-semibold">admin portal</span> — strengthening my understanding of APIs, workflows, and building reliable software that solves real problems.
+                  <span className="text-white font-semibold">admin portal</span> — developing REST APIs, database workflows, and reliable software that solves real problems.
                 </p>
               </div>
               <div className="flex gap-3">
                 <span className="text-brand-dim select-none">04</span>
                 <p>
                   Core delivery stack centers on <span className="text-brand-accent">Python</span>,{' '}
-                  <span className="text-brand-accent">FastAPI</span>, <span className="text-brand-accent">Redis</span>,{' '}
-                  <span className="text-brand-accent">PostgreSQL</span>, and distributed task queues to ship responsive AI-backed backends into production.
+                  <span className="text-brand-accent">FastAPI</span>, <span className="text-brand-accent">Django</span>,{' '}
+                  <span className="text-brand-accent">Redis</span>, <span className="text-brand-accent">PostgreSQL</span>,{' '}
+                  <span className="text-brand-accent">Docker</span>, and <span className="text-brand-accent">AWS</span>.
                 </p>
               </div>
 
               <div className="pt-4 border-t border-brand-border grid grid-cols-3 gap-3 text-center">
                 <div className="p-2.5 bg-brand-bg border border-brand-border">
-                  <div className="text-lg font-bold text-brand-accent">200+</div>
+                  <div className="text-lg font-bold text-brand-accent">400+</div>
                   <div className="text-[10px] text-brand-dim uppercase tracking-widest">DSA Solved</div>
                 </div>
                 <div className="p-2.5 bg-brand-bg border border-brand-border">
-                  <div className="text-lg font-bold text-brand-ok">4+</div>
-                  <div className="text-[10px] text-brand-dim uppercase tracking-widest">Core Systems</div>
+                  <div className="text-lg font-bold text-brand-ok">1st</div>
+                  <div className="text-[10px] text-brand-dim uppercase tracking-widest">AI Hackathon &apos;26</div>
                 </div>
                 <div className="p-2.5 bg-brand-bg border border-brand-border">
-                  <div className="text-lg font-bold text-white">60%</div>
-                  <div className="text-[10px] text-brand-dim uppercase tracking-widest">Ops Time Saved</div>
+                  <div className="text-lg font-bold text-white">Top 10</div>
+                  <div className="text-[10px] text-brand-dim uppercase tracking-widest">TechRythm &apos;25</div>
                 </div>
               </div>
             </div>
@@ -99,7 +102,7 @@ const About = () => {
             code="MOD_01"
             icon={<Code2 size={18} />}
             title="Problem Solving"
-            description="200+ LeetCode problems solved across arrays, DP, and graphs. Disciplined DSA & complexity analysis."
+            description="400+ LeetCode problems solved across DSA, DP, trees, and graphs with strong complexity discipline."
             delay={0.05}
           />
           <AboutFeature
