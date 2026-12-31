@@ -50,17 +50,6 @@ const experiences = [
     description:
       'Solved 400+ Data Structures and Algorithms problems across arrays, dynamic programming, trees, and graph algorithms.',
   },
-  {
-    hash: 'a94f2c1',
-    branch: 'edu/btech-cse',
-    branchClass: 'border-brand-border-strong bg-brand-elevated text-brand-muted',
-    date: '2024 - 2028',
-    title: 'B.Tech in Computer Science Engineering',
-    company: 'Institute of Technology and Management, Gwalior',
-    location: 'CGPA: 7.58/10',
-    description:
-      'Core coursework in DSA, OOP, DBMS, OS, Computer Networks, and Software Engineering alongside practical backend & AI system builds.',
-  },
 ];
 
 const TimelineItem = ({ item, index }) => (
