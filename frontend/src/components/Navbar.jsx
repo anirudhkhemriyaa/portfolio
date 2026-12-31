@@ -58,6 +58,9 @@ const Navbar = () => {
             <span className="w-1.5 h-1.5 bg-brand-ok animate-pulse" />
             online
           </span>
+          <span className="hidden xl:inline-flex items-center gap-1 px-1.5 py-0.5 border border-brand-border text-[9px] text-brand-dim font-mono">
+            shell: Ctrl+`
+          </span>
         </a>
 
         <ul className="hidden md:flex items-center gap-1">

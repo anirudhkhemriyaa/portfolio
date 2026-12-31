@@ -35,6 +35,19 @@ const TerminalInterface = ({ onOpenResume }) => {
   const scrollRef = useRef(null);
 
   useEffect(() => {
+    const handleGlobalKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === '`') {
+        e.preventDefault();
+        setIsOpen((prev) => !prev);
+      } else if (e.key === 'Escape' && isOpen) {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKey);
+    return () => window.removeEventListener('keydown', handleGlobalKey);
+  }, [isOpen]);
+
+  useEffect(() => {
     if (isOpen && inputRef.current) {
       inputRef.current.focus();
     }
@@ -295,7 +308,7 @@ const TerminalInterface = ({ onOpenResume }) => {
             </div>
 
             <div className="bg-brand-secondary px-3.5 py-1.5 border-t border-brand-border flex items-center justify-between text-[10px] text-brand-dim font-mono uppercase tracking-widest">
-              <span>TAB: autocomplete · ↑↓: history</span>
+              <span>TAB: complete · ↑↓: history · Ctrl+`: toggle</span>
               <span className="text-brand-ok">● online</span>
             </div>
           </motion.div>
@@ -313,9 +326,15 @@ const TerminalInterface = ({ onOpenResume }) => {
             : 'bg-brand-elevated text-brand-accent border-brand-accent/60 hover:bg-brand-accent hover:text-brand-bg'
         }`}
         aria-label="Toggle interactive terminal"
+        title="Toggle shell (Ctrl+`)"
       >
         <ChevronRight size={14} />
         <span>{isOpen ? '[ CLOSE ]' : '>_ SHELL'}</span>
+        {!isOpen && (
+          <kbd className="hidden sm:inline-block ml-1 px-1 py-0.5 border border-brand-border-strong bg-brand-bg text-[9px] text-brand-muted font-normal tracking-normal">
+            Ctrl+`
+          </kbd>
+        )}
       </motion.button>
     </div>
   );

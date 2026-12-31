@@ -17,7 +17,7 @@ const projectsData = [
     architecture: 'Connected impact graph in Neo4j & NetworkX with confidence scoring to filter weak event chains and graceful API fallbacks.',
     challenges: 'Handling missing graph relationships and external API failures without degrading cascade analysis reliability.',
     results: 'Models cascading event chains across 25+ categories with confidence-filtered reliability.',
-    github_link: 'https://github.com/anirudhkhemriyaa',
+    github_link: 'https://github.com/anirudhkhemriyaa/Geo-impact-Intelligence',
     live_demo: null,
     featured: true,
   },
@@ -52,7 +52,7 @@ const projectsData = [
     challenges: 'Maintaining accurate real-time queue ordering and wait-time estimation across concurrent clients.',
     results: 'Live zero-refresh queue tracking with doctor call dashboard and dynamic wait-time estimates.',
     github_link: 'https://github.com/anirudhkhemriyaa/Cliny',
-    live_demo: null,
+    live_demo: 'https://cliny.onrender.com/',
     featured: false,
   },
   {

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Send, Briefcase, Mail, CheckCircle, AlertTriangle, Terminal, Code2, Copy, Check, ExternalLink } from 'lucide-react';
 import { SectionHeading, TerminalWindow } from '../components/shared';
@@ -43,6 +43,25 @@ const Contact = () => {
   const [responseMsg, setResponseMsg] = useState('');
   const [logs, setLogs] = useState([]);
   const [copied, setCopied] = useState(false);
+  const [health, setHealth] = useState('checking'); // checking, online, unconfigured, offline
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${API_BASE_URL}/health`, { signal: controller.signal })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.mail_configured) {
+          setHealth('online');
+        } else {
+          setHealth('unconfigured');
+        }
+      })
+      .catch((err) => {
+        if (err.name !== 'AbortError') setHealth('offline');
+      });
+
+    return () => controller.abort();
+  }, []);
 
   const pushLog = (level, text) => {
     const time = new Date().toLocaleTimeString('en-US', { hour12: false });
@@ -186,7 +205,35 @@ const Contact = () => {
             footerLeft={`ENDPOINT: ${API_BASE_URL}/contact`}
             footerRight="ENC: JSON / UTF-8"
           >
-            <form onSubmit={handleSubmit} className="p-6 md:p-8 space-y-5">
+            <div className="px-6 md:px-8 pt-5 pb-0 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-widest">
+              <span className="text-brand-dim">mail_daemon_status</span>
+              {health === 'checking' && (
+                <span className="status-chip border-brand-border-strong text-brand-muted">
+                  <span className="w-1.5 h-1.5 bg-brand-muted animate-pulse" />
+                  SMTP: PROBING...
+                </span>
+              )}
+              {health === 'online' && (
+                <span className="status-chip border-brand-ok/40 bg-brand-ok/10 text-brand-ok">
+                  <span className="w-1.5 h-1.5 bg-brand-ok animate-pulse" />
+                  SMTP: ONLINE
+                </span>
+              )}
+              {health === 'unconfigured' && (
+                <span className="status-chip border-brand-warn/40 bg-brand-warn/10 text-brand-warn">
+                  <span className="w-1.5 h-1.5 bg-brand-warn" />
+                  SMTP: UNCONFIGURED
+                </span>
+              )}
+              {health === 'offline' && (
+                <span className="status-chip border-brand-err/40 bg-brand-err/10 text-brand-err">
+                  <span className="w-1.5 h-1.5 bg-brand-err" />
+                  API: OFFLINE
+                </span>
+              )}
+            </div>
+
+            <form onSubmit={handleSubmit} className="p-6 md:p-8 pt-4 space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="space-y-2">
                   <label htmlFor="name" className="block text-[10px] text-brand-accent uppercase tracking-widest font-semibold">

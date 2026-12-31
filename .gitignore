@@ -24,6 +24,8 @@ dist-ssr
 *.sw?
 
 .env
+__pycache__/
+*.py[cod]
 profile.jpg
 resume.pdf
 Anirudh_resume.pdf
