@@ -1,13 +1,35 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal as TerminalIcon, X, ChevronRight, CornerDownLeft } from 'lucide-react';
+import { Terminal as TerminalIcon, X, ChevronRight } from 'lucide-react';
+
+const AVAILABLE_COMMANDS = [
+  'help',
+  'whoami',
+  'neofetch',
+  'ls',
+  'about',
+  'projects',
+  'skills',
+  'experience',
+  'contact',
+  'resume',
+  'github',
+  'linkedin',
+  'leetcode',
+  'email',
+  'status',
+  'clear',
+  'exit',
+];
 
 const TerminalInterface = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
+  const [cmdHistory, setCmdHistory] = useState([]);
+  const [historyIdx, setHistoryIdx] = useState(-1);
   const [history, setHistory] = useState([
-    { type: 'output', content: 'Anirudha Portfolio Terminal v2.1.0' },
-    { type: 'output', content: "Type 'help' to see available commands." },
+    { type: 'system', content: 'ANIRUDHA-OS v2.2.0-terminal (tty0)' },
+    { type: 'output', content: "Type 'help' to list commands. Use Tab to autocomplete." },
   ]);
   const inputRef = useRef(null);
   const scrollRef = useRef(null);
@@ -24,131 +46,273 @@ const TerminalInterface = () => {
     }
   }, [history]);
 
-  const handleCommand = (e) => {
-    if (e.key === 'Enter') {
-      const cmd = input.trim().toLowerCase();
-      const newHistory = [...history, { type: 'input', content: input }];
+  const executeCommand = (rawInput) => {
+    const cmd = rawInput.trim().toLowerCase();
+    const next = [...history, { type: 'input', content: rawInput }];
 
-      switch (cmd) {
-        case 'help':
-          newHistory.push({ type: 'output', content: 'Available commands: about, projects, skills, resume, contact, github, leetcode, clear, help' });
-          break;
-        case 'about':
-          newHistory.push({ type: 'output', content: 'Navigating to Profile information...' });
-          window.location.hash = '#about';
-          break;
-        case 'projects':
-          newHistory.push({ type: 'output', content: '✓ Retrieving project data (AWM, Clinic Queue...).' });
-          window.location.hash = '#projects';
-          break;
-        case 'skills':
-          newHistory.push({ type: 'output', content: 'Listing technical expertise...' });
-          window.location.hash = '#skills';
-          break;
-        case 'contact':
-          newHistory.push({ type: 'output', content: 'Initializing contact protocol...' });
-          window.location.hash = '#contact';
-          break;
-        case 'resume':
-          newHistory.push({ type: 'output', content: 'Downloading Anirudha__resume.pdf...' });
-          const link = document.createElement('a');
-          link.href = '/Anirudh_resume.pdf';
-          link.download = 'Anirudha_Khemriya_Resume.pdf';
-          link.click();
-          break;
-        case 'github':
-          newHistory.push({ type: 'output', content: 'Opening GitHub profile...' });
-          window.open('https://github.com/anirudhkhemriyaa', '_blank');
-          break;
-        case 'leetcode':
-          newHistory.push({ type: 'output', content: 'Opening LeetCode profile (200+ solved)...' });
-          window.open('https://leetcode.com/u/Anirudha__khemriya/', '_blank');
-          break;
-        case 'clear':
-          setHistory([{ type: 'output', content: 'Console cleared.' }]);
-          setInput('');
-          return;
-        case '':
-          break;
-        default:
-          newHistory.push({ type: 'output', content: `Command not found: ${cmd}. Type 'help' for options.` });
+    if (rawInput.trim()) {
+      setCmdHistory((prev) => [rawInput.trim(), ...prev].slice(0, 30));
+    }
+    setHistoryIdx(-1);
+
+    switch (cmd) {
+      case 'help':
+        next.push({
+          type: 'output',
+          content: [
+            'COMMANDS:',
+            '  whoami       identity summary',
+            '  neofetch     system specs & stack',
+            '  ls           list portfolio sections',
+            '  about        jump to #about',
+            '  projects     jump to #projects',
+            '  skills       jump to #skills',
+            '  experience   jump to #experience',
+            '  contact      jump to #contact',
+            '  resume       download Anirudha_Khemriya_Resume.pdf',
+            '  github       open GitHub profile',
+            '  linkedin     open LinkedIn profile',
+            '  leetcode     open LeetCode profile',
+            '  email        copy/show contact email',
+            '  status       check API connectivity',
+            '  clear        clear terminal output',
+            '  exit         close shell window',
+          ].join('\n'),
+        });
+        break;
+      case 'whoami':
+        next.push({
+          type: 'output',
+          content: 'Anirudha Khemriya :: Python Developer & AI Systems Engineer (RGPV CS \'28)',
+        });
+        break;
+      case 'neofetch':
+        next.push({
+          type: 'output',
+          content: [
+            'anirudha@sys',
+            '------------',
+            'OS:       Portfolio-OS v2.2 (Terminal Hardened)',
+            'Role:     Python & AI Systems Engineer',
+            'Stack:    FastAPI / Django / Celery / Redis / React',
+            'DSA:      200+ LeetCode solved',
+            'Host:     Gwalior, India',
+            'Status:   OPEN TO WORK',
+          ].join('\n'),
+        });
+        break;
+      case 'ls':
+        next.push({
+          type: 'output',
+          content: 'about.md   projects/   stack/   experience.log   contact.sh   Anirudh_resume.pdf',
+        });
+        break;
+      case 'about':
+        next.push({ type: 'ok', content: '[OK] navigating to #about' });
+        window.location.hash = '#about';
+        break;
+      case 'projects':
+        next.push({ type: 'ok', content: '[OK] mounting #projects (4 systems)' });
+        window.location.hash = '#projects';
+        break;
+      case 'skills':
+        next.push({ type: 'ok', content: '[OK] navigating to #skills' });
+        window.location.hash = '#skills';
+        break;
+      case 'experience':
+        next.push({ type: 'ok', content: '[OK] reading git log (#experience)' });
+        window.location.hash = '#experience';
+        break;
+      case 'contact':
+        next.push({ type: 'ok', content: '[OK] opening transmission console (#contact)' });
+        window.location.hash = '#contact';
+        break;
+      case 'resume': {
+        next.push({ type: 'ok', content: '[OK] downloading Anirudha_Khemriya_Resume.pdf' });
+        const link = document.createElement('a');
+        link.href = '/Anirudh_resume.pdf';
+        link.download = 'Anirudha_Khemriya_Resume.pdf';
+        link.click();
+        break;
       }
+      case 'github':
+        next.push({ type: 'ok', content: '[OK] opening github.com/anirudhkhemriyaa' });
+        window.open('https://github.com/anirudhkhemriyaa', '_blank', 'noopener,noreferrer');
+        break;
+      case 'linkedin':
+        next.push({ type: 'ok', content: '[OK] opening linkedin.com/in/anirudha-khemriya' });
+        window.open('https://www.linkedin.com/in/anirudha-khemriya/', '_blank', 'noopener,noreferrer');
+        break;
+      case 'leetcode':
+        next.push({ type: 'ok', content: '[OK] opening leetcode.com/u/Anirudha__khemriya' });
+        window.open('https://leetcode.com/u/Anirudha__khemriya/', '_blank', 'noopener,noreferrer');
+        break;
+      case 'email':
+        next.push({ type: 'ok', content: 'MAIL: anirudhakhemriya06@gmail.com' });
+        break;
+      case 'status': {
+        const apiBase = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
+        next.push({ type: 'output', content: `probing ${apiBase}/health ...` });
+        setHistory(next);
+        setInput('');
+        fetch(`${apiBase}/health`)
+          .then((r) => r.json())
+          .then((d) => {
+            setHistory((prev) => [
+              ...prev,
+              {
+                type: d.mail_configured ? 'ok' : 'err',
+                content: d.mail_configured
+                  ? `[200 OK] API online | SMTP configured (${d.mail_server}:${d.mail_port})`
+                  : `[WARN] API online | SMTP NOT configured: ${d.config_issue || 'missing env vars'}`,
+              },
+            ]);
+          })
+          .catch(() => {
+            setHistory((prev) => [
+              ...prev,
+              { type: 'err', content: `[ERR] cannot reach backend at ${apiBase}` },
+            ]);
+          });
+        return;
+      }
+      case 'clear':
+        setHistory([{ type: 'system', content: 'console cleared.' }]);
+        setInput('');
+        return;
+      case 'exit':
+        setIsOpen(false);
+        setInput('');
+        return;
+      case '':
+        break;
+      default:
+        next.push({
+          type: 'err',
+          content: `command not found: ${cmd}. Type 'help' for valid commands.`,
+        });
+    }
 
-      setHistory(newHistory);
-      setInput('');
+    setHistory(next);
+    setInput('');
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      executeCommand(input);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (cmdHistory.length === 0) return;
+      const nextIdx = Math.min(historyIdx + 1, cmdHistory.length - 1);
+      setHistoryIdx(nextIdx);
+      setInput(cmdHistory[nextIdx]);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (historyIdx <= 0) {
+        setHistoryIdx(-1);
+        setInput('');
+        return;
+      }
+      const nextIdx = historyIdx - 1;
+      setHistoryIdx(nextIdx);
+      setInput(cmdHistory[nextIdx]);
+    } else if (e.key === 'Tab') {
+      e.preventDefault();
+      const partial = input.trim().toLowerCase();
+      if (!partial) return;
+      const match = AVAILABLE_COMMANDS.find((c) => c.startsWith(partial));
+      if (match) setInput(match);
     }
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[100] flex flex-col items-end">
+    <div className="fixed bottom-5 right-5 z-[100] flex flex-col items-end">
       <AnimatePresence>
         {isOpen && (
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="w-[90vw] md:w-[600px] h-[400px] bg-brand-bg border border-brand-border rounded-lg shadow-2xl flex flex-col overflow-hidden mb-4"
+          <motion.div
+            initial={{ opacity: 0, y: 16, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.97 }}
+            transition={{ duration: 0.18 }}
+            className="w-[92vw] sm:w-[580px] h-[390px] bg-brand-bg border border-brand-accent/60 shadow-[0_24px_64px_rgba(0,0,0,0.85),0_0_24px_rgba(125,211,252,0.12)] flex flex-col overflow-hidden mb-3"
           >
-            <div className="bg-brand-secondary px-4 py-2 border-b border-brand-border flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs text-brand-muted font-mono uppercase tracking-tighter">
-                <TerminalIcon size={14} className="text-brand-accent" />
-                <span>anirudha-shell -- 80x24</span>
+            <div className="bg-brand-elevated px-3.5 py-2 border-b border-brand-border-strong flex items-center justify-between">
+              <div className="flex items-center gap-2 text-[11px] text-brand-accent font-mono uppercase tracking-widest">
+                <TerminalIcon size={13} />
+                <span>anirudha-shell :: tty0</span>
               </div>
-              <button 
+              <button
+                type="button"
                 onClick={() => setIsOpen(false)}
-                className="text-brand-muted hover:text-white transition-colors"
+                className="text-brand-muted hover:text-white transition-colors p-0.5 cursor-pointer"
+                aria-label="Close terminal"
               >
-                <X size={16} />
+                <X size={15} />
               </button>
             </div>
-            
-            <div 
+
+            <div
               ref={scrollRef}
-              className="flex-1 p-4 font-mono text-sm overflow-y-auto space-y-2 scrollbar-thin"
+              onClick={() => inputRef.current && inputRef.current.focus()}
+              className="flex-1 p-4 font-mono text-xs overflow-y-auto space-y-1.5 cursor-text"
             >
               {history.map((entry, idx) => (
-                <div key={idx} className="flex gap-2">
+                <div key={idx} className="whitespace-pre-wrap break-words leading-relaxed">
                   {entry.type === 'input' ? (
-                    <>
-                      <span className="text-brand-accent">guest@portfolio:~$</span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-brand-ok shrink-0">guest@sys:~$</span>
                       <span className="text-white">{entry.content}</span>
-                    </>
+                    </div>
+                  ) : entry.type === 'system' ? (
+                    <span className="text-brand-accent font-semibold">{entry.content}</span>
+                  ) : entry.type === 'ok' ? (
+                    <span className="text-brand-ok">{entry.content}</span>
+                  ) : entry.type === 'err' ? (
+                    <span className="text-brand-err">{entry.content}</span>
                   ) : (
-                    <span className="text-brand-muted leading-relaxed whitespace-pre-wrap">{entry.content}</span>
+                    <span className="text-brand-muted">{entry.content}</span>
                   )}
                 </div>
               ))}
-              
-              <div className="flex items-center gap-2 pt-1 text-brand-accent">
-                <span>guest@portfolio:~$</span>
-                <input 
+
+              <div className="flex items-center gap-1.5 pt-1">
+                <span className="text-brand-ok shrink-0">guest@sys:~$</span>
+                <input
                   ref={inputRef}
-                  type="text" 
+                  type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={handleCommand}
-                  className="bg-transparent border-none outline-none text-white w-full"
+                  onKeyDown={handleKeyDown}
+                  className="bg-transparent border-none outline-none text-white w-full caret-brand-accent"
                   spellCheck="false"
                   autoComplete="off"
+                  aria-label="Terminal command input"
                 />
               </div>
             </div>
-            
-            <div className="bg-brand-secondary/50 px-4 py-1 border-t border-brand-border flex items-center justify-between text-[10px] text-brand-muted/50 font-mono">
-              <span>UTF-8</span>
-              <span>Online</span>
+
+            <div className="bg-brand-secondary px-3.5 py-1.5 border-t border-brand-border flex items-center justify-between text-[10px] text-brand-dim font-mono uppercase tracking-widest">
+              <span>TAB: autocomplete · ↑↓: history</span>
+              <span className="text-brand-ok">● online</span>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <motion.button 
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setIsOpen(!isOpen)}
-        className={`w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 ${isOpen ? 'bg-brand-accent text-brand-bg' : 'bg-brand-secondary text-brand-accent border border-brand-border hover:border-brand-accent'}`}
+      <motion.button
+        type="button"
+        whileHover={{ y: -2 }}
+        whileTap={{ scale: 0.97 }}
+        onClick={() => setIsOpen((prev) => !prev)}
+        className={`h-11 px-4 font-mono text-xs font-bold uppercase tracking-widest border flex items-center gap-2 shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-colors cursor-pointer ${
+          isOpen
+            ? 'bg-brand-accent text-brand-bg border-brand-accent'
+            : 'bg-brand-elevated text-brand-accent border-brand-accent/60 hover:bg-brand-accent hover:text-brand-bg'
+        }`}
+        aria-label="Toggle interactive terminal"
       >
-        {isOpen ? <CornerDownLeft size={24} /> : <TerminalIcon size={24} />}
+        <ChevronRight size={14} />
+        <span>{isOpen ? '[ CLOSE ]' : '>_ SHELL'}</span>
       </motion.button>
     </div>
   );

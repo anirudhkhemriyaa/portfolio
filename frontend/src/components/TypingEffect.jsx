@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 const TypingEffect = ({ text, delay = 50, onComplete }) => {
   const [currentText, setCurrentText] = useState('');

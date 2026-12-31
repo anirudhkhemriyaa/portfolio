@@ -13,7 +13,7 @@ const TerminalButton = ({
   const content = (
     <>
       <span className="terminal-button-bracket">[</span>
-      <span>{children}</span>
+      <span className="inline-flex items-center gap-2">{children}</span>
       <span className="terminal-button-bracket">]</span>
     </>
   );

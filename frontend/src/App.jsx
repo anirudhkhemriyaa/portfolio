@@ -10,25 +10,34 @@ import { Atmosphere } from './components/shared';
 
 function App() {
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen bg-brand-bg text-brand-text">
       <Atmosphere className="fixed" />
       <div className="relative z-10">
         <Navbar />
         <main>
-        <Hero />
-        <About />
-        <Projects />
-        <Skills />
-        <Experience />
-        <Contact />
-      </main>
+          <Hero />
+          <About />
+          <Projects />
+          <Skills />
+          <Experience />
+          <Contact />
+        </main>
 
-      <TerminalInterface />
+        <TerminalInterface />
 
-      <footer className="py-10 border-t border-brand-border text-center text-brand-muted text-sm px-4">
-        <p>&copy; {new Date().getFullYear()} Anirudha Khemriya. Crafted with passion and code.</p>
-        <p className="mt-2 text-xs">v2.0.0-terminal-modernized</p>
-      </footer>
+        <footer className="border-t border-brand-border-strong bg-brand-secondary/80 px-4 py-8 font-mono text-xs">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3 text-brand-muted">
+              <span className="w-2 h-2 bg-brand-ok inline-block animate-pulse" />
+              <span>&copy; {new Date().getFullYear()} ANIRUDHA KHEMRIYA</span>
+              <span className="text-brand-dim">//</span>
+              <span className="text-brand-accent">EXIT CODE 0</span>
+            </div>
+            <div className="text-[11px] text-brand-dim uppercase tracking-widest">
+              BUILD: v2.2.0-terminal-hardened
+            </div>
+          </div>
+        </footer>
       </div>
     </div>
   );

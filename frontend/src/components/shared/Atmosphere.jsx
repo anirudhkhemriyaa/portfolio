@@ -3,6 +3,7 @@ const Atmosphere = ({ className = '' }) => (
     <div className="atmosphere-grid" />
     <div className="atmosphere-glow" />
     <div className="atmosphere-scanlines" />
+    <div className="atmosphere-vignette" />
   </div>
 );
 
