@@ -39,7 +39,7 @@ const About = () => {
           <TerminalWindow
             title="about.md -- read-only"
             meta="MARKDOWN"
-            footerLeft="LINES: 14  |  WORDS: 108"
+            footerLeft="LINES: 18  |  WORDS: 138"
             footerRight="FORMAT: UTF-8"
           >
             <div className="p-6 space-y-5 text-xs md:text-sm leading-relaxed text-brand-muted">
@@ -60,6 +60,15 @@ const About = () => {
               </div>
               <div className="flex gap-3">
                 <span className="text-brand-dim select-none">03</span>
+                <p>
+                  As a <span className="text-brand-ok font-semibold">backend-focused intern</span>, I&apos;ve worked on the{' '}
+                  <span className="text-white font-semibold">payments system</span>,{' '}
+                  <span className="text-white font-semibold">notification system</span>, and{' '}
+                  <span className="text-white font-semibold">admin portal</span> — strengthening my understanding of APIs, workflows, and building reliable software that solves real problems.
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <span className="text-brand-dim select-none">04</span>
                 <p>
                   Core delivery stack centers on <span className="text-brand-accent">Python</span>,{' '}
                   <span className="text-brand-accent">FastAPI</span>, <span className="text-brand-accent">Redis</span>,{' '}

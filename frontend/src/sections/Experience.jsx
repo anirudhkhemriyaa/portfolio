@@ -4,9 +4,21 @@ import { SectionHeading } from '../components/shared';
 
 const experiences = [
   {
-    hash: 'a94f2c1',
+    hash: 'f4b8e2d',
     branch: 'HEAD -> main',
     branchClass: 'border-brand-ok/40 bg-brand-ok/10 text-brand-ok',
+    date: 'Internship',
+    title: 'Backend Engineering Intern',
+    company: 'Backend-Focused Internship',
+    location: null,
+    description:
+      'Worked on the payments system, notification system, and admin portal. Strengthened practical understanding of APIs, operational workflows, and building reliable software that solves real-world problems.',
+    tags: ['Payments System', 'Notification System', 'Admin Portal', 'APIs & Workflows'],
+  },
+  {
+    hash: 'a94f2c1',
+    branch: 'edu/btech-cs',
+    branchClass: 'border-brand-accent/40 bg-brand-accent/10 text-brand-accent',
     date: '2024 - 2028',
     title: 'B.Tech in Computer Science',
     company: 'RGPV Gwalior',
@@ -88,16 +100,33 @@ const TimelineItem = ({ item, index }) => (
           <Briefcase size={12} className="text-brand-accent" />
           {item.company}
         </span>
-        <span className="text-brand-dim">//</span>
-        <span className="inline-flex items-center gap-1.5">
-          <MapPin size={12} className="text-brand-accent" />
-          {item.location}
-        </span>
+        {item.location && (
+          <>
+            <span className="text-brand-dim">//</span>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin size={12} className="text-brand-accent" />
+              {item.location}
+            </span>
+          </>
+        )}
       </div>
 
       <p className="text-xs md:text-sm text-brand-muted leading-relaxed">
         {item.description}
       </p>
+
+      {item.tags && item.tags.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-brand-border">
+          {item.tags.map((tag) => (
+            <span
+              key={tag}
+              className="text-[10px] font-mono bg-brand-bg text-brand-accent/90 border border-brand-border-strong px-2 py-0.5 uppercase tracking-wider"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
     </div>
   </motion.article>
 );
@@ -108,8 +137,8 @@ const Experience = () => {
       <SectionHeading
         index="04"
         command="git log --graph --decorate --oneline"
-        title="Education & Milestones"
-        subtitle="Chronological engineering log across academics, DSA, and shipped backend systems."
+        title="Experience & Milestones"
+        subtitle="Chronological engineering log across backend internship work, academics, DSA, and shipped systems."
         className="mb-12"
       />
 

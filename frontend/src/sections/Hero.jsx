@@ -10,8 +10,8 @@ const bootLines = [
 ];
 
 const telemetry = [
-  { label: 'ROLE', value: 'Python & AI Systems Eng.' },
-  { label: 'FOCUS', value: 'Backend / Async / AI Ops' },
+  { label: 'ROLE', value: 'Backend & AI Systems Eng.' },
+  { label: 'INTERNSHIP', value: 'Payments · Notify · Admin' },
   { label: 'STACK', value: 'FastAPI · Redis · React' },
   { label: 'DSA', value: '200+ LeetCode Solved' },
 ];
@@ -112,7 +112,7 @@ const Hero = () => {
                   </h1>
 
                   <p className="mt-3 text-sm sm:text-base text-brand-text/90 border-l-2 border-brand-accent pl-3.5 py-0.5">
-                    Engineering reliable backend systems &amp; AI-powered automation that eliminate real-world operational bottlenecks.
+                    Backend-focused intern &amp; systems builder — working across payments, notifications, and admin workflows to ship reliable software that solves real problems.
                   </p>
                 </div>
 

@@ -83,7 +83,7 @@ const TerminalInterface = () => {
       case 'whoami':
         next.push({
           type: 'output',
-          content: 'Anirudha Khemriya :: Python Developer & AI Systems Engineer (RGPV CS \'28)',
+          content: 'Anirudha Khemriya :: Backend Engineering Intern | Python & AI Systems (RGPV CS \'28)',
         });
         break;
       case 'neofetch':
@@ -93,7 +93,8 @@ const TerminalInterface = () => {
             'anirudha@sys',
             '------------',
             'OS:       Portfolio-OS v2.2 (Terminal Hardened)',
-            'Role:     Python & AI Systems Engineer',
+            'Role:     Backend-Focused Intern (APIs & Workflows)',
+            'Worked:   Payments System / Notification System / Admin Portal',
             'Stack:    FastAPI / Django / Celery / Redis / React',
             'DSA:      200+ LeetCode solved',
             'Host:     Gwalior, India',
